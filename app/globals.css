@@ -1,0 +1,23 @@
+@import "tailwindcss";
+
+@theme {
+  /* นี่คือสีพื้นฐาน (Light Mode) */
+  --color-background: #d0e8ff;
+  --color-foreground: #0f172a;
+  --color-card-bg: #ffffff;
+  --color-border: #656565;
+}
+
+/* เมื่อติดคลาส .dark ให้เปลี่ยนค่าสีเหล่านี้ */
+.dark {
+  --color-background: #020617;
+  --color-foreground: #f8fafc;
+  --color-card-bg: #000000;
+  --color-border: #334155;
+}
+
+body {
+  /* เรียกใช้ตัวแปรเหล่านี้ใน Tailwind คลาสได้เลย */
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+}
