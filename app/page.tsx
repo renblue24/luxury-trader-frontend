@@ -109,7 +109,7 @@ export default function LuxuryTraderJournal() {
 
   const fetchDailyMissions = async () => {
     try {
-      const res = await fetch("${API_BASE}/missions/today");
+      const res = await fetch(`${API_BASE}/missions/today`);
       if (res.ok) {
         const data = await res.json();
         setAiMissions(data);
@@ -122,7 +122,7 @@ export default function LuxuryTraderJournal() {
   useEffect(() => {
     const checkDailyMissions = async () => {
       try {
-        const res = await fetch("${API_BASE}/missions/today");
+        const res = await fetch(`${API_BASE}/missions/today`);
         const data = await res.json();
         
         // ถ้าไม่มีภารกิจของวันนี้ (data ว่าง) ให้สั่ง Auto-Generate
@@ -144,8 +144,8 @@ export default function LuxuryTraderJournal() {
 
     setIsGeneratingMission(true);
     try {
-      await fetch("${API_BASE}/missions/today", { method: "DELETE" });
-      const res = await fetch("${API_BASE}/missions/generate", { method: "POST" });
+      await fetch(`${API_BASE}/missions/today`, { method: "DELETE" });
+      const res = await fetch(`${API_BASE}/missions/generate`, { method: "POST" });
       if (res.ok) {
         const data = await res.json();
         setAiMissions(data);
