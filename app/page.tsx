@@ -76,14 +76,12 @@ export default function LuxuryTraderJournal() {
 
   const [targetIndex, setTargetIndex] = useState(0);
   const [aiInsight, setAiInsight] = useState<string | null>(null);
-
-  const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3024';
   
 
   const fetchTransactions = async () => {
     try {
       const currentMonth = month + 1;
-      const res = await fetch(`${API_BASE}/transactions?month=${currentMonth}&year=${year}`);
+      const res = await fetch(`http://localhost:3024/transactions?month=${currentMonth}&year=${year}`);
       const contentType = res.headers.get("content-type");
       if (res.ok && contentType && contentType.includes("application/json")) {
         const data = await res.json();
@@ -97,7 +95,7 @@ export default function LuxuryTraderJournal() {
   const fetchMonthlyMissions = async () => {
     try {
       const currentMonth = month + 1;
-      const res = await fetch(`${API_BASE}/missions?month=${currentMonth}&year=${year}`);
+      const res = await fetch(`http://localhost:3024/missions?month=${currentMonth}&year=${year}`);
       if (res.ok) {
         const data = await res.json();
         setMonthlyMissions(data);
@@ -109,7 +107,7 @@ export default function LuxuryTraderJournal() {
 
   const fetchDailyMissions = async () => {
     try {
-      const res = await fetch(`${API_BASE}/missions/today`);
+      const res = await fetch("http://localhost:3024/missions/today");
       if (res.ok) {
         const data = await res.json();
         setAiMissions(data);
@@ -122,7 +120,7 @@ export default function LuxuryTraderJournal() {
   useEffect(() => {
     const checkDailyMissions = async () => {
       try {
-        const res = await fetch(`${API_BASE}/missions/today`);
+        const res = await fetch("http://localhost:3024/missions/today");
         const data = await res.json();
         
         // ถ้าไม่มีภารกิจของวันนี้ (data ว่าง) ให้สั่ง Auto-Generate
@@ -144,8 +142,8 @@ export default function LuxuryTraderJournal() {
 
     setIsGeneratingMission(true);
     try {
-      await fetch(`${API_BASE}/missions/today`, { method: "DELETE" });
-      const res = await fetch(`${API_BASE}/missions/generate`, { method: "POST" });
+      await fetch("http://localhost:3024/missions/today", { method: "DELETE" });
+      const res = await fetch("http://localhost:3024/missions/generate", { method: "POST" });
       if (res.ok) {
         const data = await res.json();
         setAiMissions(data);
@@ -162,7 +160,7 @@ export default function LuxuryTraderJournal() {
   const handleToggleMission = async (id: number) => {
     try {
       setAiMissions(prev => prev.map(m => m.id === id ? { ...m, completed: !m.completed } : m));
-      await fetch(`${API_BASE}/missions/toggle/${id}`, { method: "PUT" });
+      await fetch(`http://localhost:3024/missions/toggle/${id}`, { method: "PUT" });
       fetchMonthlyMissions(); 
     } catch (err) {
       console.error("Toggle mission error:", err);
@@ -202,7 +200,7 @@ export default function LuxuryTraderJournal() {
   const handleDelete = async (id: number) => {
     if (!confirm("ต้องการลบประวัติกิจกรรมไม้นี้ใช่หรือไม่?")) return;
     try {
-      const res = await fetch(`${API_BASE}/transactions/${id}`, { method: "DELETE" });
+      const res = await fetch(`http://localhost:3024/transactions/${id}`, { method: "DELETE" });
       if (res.ok) {
         toast.success("ลบข้อมูลประวัติเรียบร้อย");
         fetchTransactions(); 
@@ -962,7 +960,7 @@ const handleTagClick = (e: any, date: string, category: string) => {
                     toast.loading('กำลังวิเคราะห์ความสัมพันธ์ข้อมูล 3 มิติ...');
                     
                     try {
-                      const response = await fetch('${API_BASE}/api/analyze-habits', {
+                      const response = await fetch('http://localhost:3024/api/analyze-habits', {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
                       });
