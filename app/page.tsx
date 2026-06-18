@@ -77,7 +77,7 @@ export default function LuxuryTraderJournal() {
   const [targetIndex, setTargetIndex] = useState(0);
   const [aiInsight, setAiInsight] = useState<string | null>(null);
 
-  const API_BASE = process.env.NEXT_PUBLIC_API_URL || '${API_BASE}';
+  const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3024';
   
 
   const fetchTransactions = async () => {
